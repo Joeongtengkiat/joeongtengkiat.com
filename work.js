@@ -16,8 +16,34 @@
 window.WORK = [
   /* ------------------------------ PROJECTS ------------------------------ */
   {
-    slug: 'estonian-pos-tagging',
+    slug: 'heat-stress-prediction',
     kind: 'project', style: 'stencil', crater: 'G-01',
+    title: 'Predicting Urban Heat Stress',
+    meta: 'SC3021 · REGRESSION',
+    oneLiner: 'Climate and air-quality data in, a heat-stress forecast for 10 major cities out.',
+    summary: [
+      'A group project for SC3021 asking one question: how can we use climate data to predict heat stress? We merged three public datasets into one daily table covering 10 major cities from 2014 to 2024, then trained a regression model to predict the UTCI, a measure of how hot conditions actually feel to the human body.',
+      'Tested on a full year it had never seen (2023), the model reached an R² of 0.927, with an average error of 2.0 °C. Mapped onto the five-level Copernicus heat-stress scale, it picked the right category 85% of the time, and every miss landed in a neighbouring category, never "No stress" on a dangerous day.'
+    ],
+    how: [
+      'Data: daily weather from Kaggle, daily PM2.5 from Copernicus CAMS, and daily UTCI from Copernicus Thermal Trace as the target, merged on city and date into 40,180 rows.',
+      'Cleaning: per-city outlier flags (extreme days are kept, because they are the signal), a log transform for heavily skewed rainfall, and date split into year, month and day of year.',
+      'Feature engineering: geography (latitude, longitude, elevation, climate zone) plus two physiological features, Heat Index and Apparent Temperature.',
+      'Model: a LightGBM regressor with a time-aware split (train 2014–2022, test 2023) so the model never sees the future.',
+      'Findings: day of year, wind speed and apparent temperature matter most, and PM2.5 ranks in the top 5, so air quality really does shape heat stress.'
+    ],
+    stack: ['Python', 'pandas', 'NumPy', 'LightGBM', 'scikit-learn', 'Matplotlib', 'Google Colab'],
+    images: [
+      { src: '/img/work/sc3021-actual-vs-predicted.png', alt: 'Scatter plot of actual versus predicted UTCI for the 2023 test set. Points cluster tightly along the diagonal, R² = 0.9271.', caption: 'Predicted vs actual UTCI on the 2023 test year: R² = 0.927.' },
+      { src: '/img/work/sc3021-confusion.png', narrow: true, alt: 'Confusion matrix of heat-stress categories. Most predictions sit on the diagonal, and every error falls in an adjacent category.', caption: 'Every misclassification lands in a neighbouring category, never a dangerous jump.' }
+    ],
+    links: [
+      { label: 'Repo', url: 'https://github.com/Joeongtengkiat/Projects/tree/main/SC3021_Heat_Stress_Prediction' }
+    ]
+  },
+  {
+    slug: 'estonian-pos-tagging',
+    kind: 'project', style: 'stencil', crater: 'G-02',
     title: 'Estonian POS Tagging',
     meta: 'HG2051 · NLP',
     oneLiner: 'NLTK vs a fine-tuned transformer: which one tags Estonian parts of speech better?',

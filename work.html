@@ -217,7 +217,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
   }
 
   imgs.slice(1).forEach(function (im) {
-    h += '<figure><div class="frame"><img src="' + esc(im.src) + '" alt="' + esc(im.alt) + '" loading="lazy"></div>' +
+    h += '<figure' + (im.narrow ? ' style="max-width:560px"' : '') + '><div class="frame"><img src="' + esc(im.src) + '" alt="' + esc(im.alt) + '" loading="lazy"></div>' +
       (im.caption ? '<figcaption>' + esc(im.caption) + '</figcaption>' : '') + '</figure>';
   });
 
