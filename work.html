@@ -227,6 +227,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
     h += '</div></section>';
   }
 
+  if (item.reflection) {
+    h += '<section class="section"><h2>REFLECTION</h2><p>' + esc(item.reflection) + '</p></section>';
+  }
+
   // previous / next within the same kind
   var same = all.filter(function (w) { return w.kind === item.kind; });
   var idx = same.indexOf(item);

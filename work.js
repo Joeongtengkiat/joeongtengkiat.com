@@ -66,6 +66,7 @@ window.WORK = [
       'A desktop app shows the map, lets you draw or load farms, and gives each one a verdict: compliant, not compliant, or needs review — including whether it sits in a protected area.',
       'A built-in benchmark compares the two approaches on batches of 1, 10, 100 and 1,000 farms.'
     ],
+    reflection: 'Understanding the problem statement and being decisive about which area to evaluate were pivotal to our win. Deciding early and understanding our stakeholders\' needs let us tailor the final product to them, which I believe is what won it for us.',
     stack: ['Python', 'PostgreSQL + PostGIS (Neon)', 'rasterio', 'GeoPandas', 'PyQt5', 'Leaflet'],
     images: [
       { src: '/img/work/systemearth-app.jpg', alt: 'The desktop app: a satellite map of Jambi coloured by forest, deforestation and needs-review areas, with farm outlines labelled compliant or not compliant, and a results panel comparing the two storage approaches.', caption: 'The farm checker: every plot gets a verdict, and the panel on the right compares the two storage approaches.' },
@@ -76,33 +77,8 @@ window.WORK = [
     ]
   },
   {
-    slug: 'naisc-singtel',
-    kind: 'hackathon', style: 'solid', crater: 'B-02',
-    title: 'Churn Under Drift',
-    meta: 'NAISC × SINGTEL · 2026',
-    event: 'National AI Student Challenge × Singtel 2026 · team Shaun-Coders',
-    oneLiner: 'Predicting which customers will leave, when the data keeps shifting under you.',
-    summary: [
-      'Singtel\'s challenge: predict the probability that each customer churns — when the test period doesn\'t look like the months the model was trained on.',
-      'Our pipeline measures that drift first, then reweights the training data towards the test period before training the model, so it learns from the customers that look most like today\'s.'
-    ],
-    how: [
-      'Drift detection, one feature at a time: Kolmogorov–Smirnov, PSI and Wasserstein distance for numbers; chi-square or total variation distance for categories; Benjamini–Hochberg correction across all the tests.',
-      'Drift detection across features: a classifier that tries to tell train from test, Maximum Mean Discrepancy, PCA-based tests, covariance shift, and leave-one-month-out scores to catch concept drift.',
-      'Mitigation: every training row gets a weight — from feature proximity, category frequencies, month similarity and a density-ratio correction — combined and normalised before training a LightGBM model.',
-      'Output: a churn probability for every customer.'
-    ],
-    stack: ['Python', 'LightGBM', 'scikit-learn', 'SciPy', 'pandas', 'Streamlit', 'Plotly'],
-    images: [
-      { src: '/img/work/naisc-drift.jpg', alt: 'Heatmap of the top 15 features\' importance per month from January to October 2025. Contract dominates until July, then internet type, tenure and number of referrals take over from August.', caption: 'Why drift matters: "Contract" drives the model until July, then tenure and referrals take over.' }
-    ],
-    links: [
-      { label: 'Repo', url: 'https://github.com/Joeongtengkiat/Hackathons/tree/main/Singtel%27s_National_AI_Challenge_2026' }
-    ]
-  },
-  {
     slug: 'aigc-detector',
-    kind: 'hackathon', style: 'solid', crater: 'B-03',
+    kind: 'hackathon', style: 'solid', crater: 'B-02',
     title: 'AIGC Image Detector',
     meta: 'TIKTOK TECHJAM · 2026',
     event: 'TikTok TechJam 2026',
@@ -117,6 +93,7 @@ window.WORK = [
       'Training images are put through compression, blur, noise, downscaling and repost chains, and the model is scored on its worst-case version of each image.',
       'Reports AUC rather than accuracy, since the best threshold shifts between image sets. Comes with a desktop app.'
     ],
+    reflection: 'Different image generators create images in different ways, so images from one generator can look very different from another\'s. That meant our model needed data from many different generators to become robust, but we only found this out near the end of the hackathon. Our choice of pretrained model could also have been better had we done more research.',
     stack: ['Python', 'PyTorch', 'CLIP ViT-L/14', 'Hugging Face', 'scikit-learn', 'PyQt6'],
     links: [
       { label: 'Repo', url: 'https://github.com/Joeongtengkiat/Hackathons/tree/main/Tik-Tok_TechJam2026' }
@@ -129,5 +106,31 @@ window.WORK = [
         jpeg  >  blur  >  resize  >  repost  >  still caught
 
         AUC 0.921   ·   recall 78%   ·   false positives 6%`
+  },
+  {
+    slug: 'naisc-singtel',
+    kind: 'hackathon', style: 'solid', crater: 'B-03',
+    title: 'Churn Under Drift',
+    meta: 'NAISC × SINGTEL · 2026',
+    event: 'National AI Student Challenge × Singtel 2026 · team Shaun-Coders',
+    oneLiner: 'Predicting which customers will leave, when the data keeps shifting under you.',
+    summary: [
+      'Singtel\'s challenge: predict the probability that each customer churns — when the test period doesn\'t look like the months the model was trained on.',
+      'Our pipeline measures that drift first, then reweights the training data towards the test period before training the model, so it learns from the customers that look most like today\'s.'
+    ],
+    how: [
+      'Drift detection, one feature at a time: Kolmogorov–Smirnov, PSI and Wasserstein distance for numbers; chi-square or total variation distance for categories; Benjamini–Hochberg correction across all the tests.',
+      'Drift detection across features: a classifier that tries to tell train from test, Maximum Mean Discrepancy, PCA-based tests, covariance shift, and leave-one-month-out scores to catch concept drift.',
+      'Mitigation: every training row gets a weight — from feature proximity, category frequencies, month similarity and a density-ratio correction — combined and normalised before training a LightGBM model.',
+      'Output: a churn probability for every customer.'
+    ],
+    reflection: 'As it was my first hackathon, there was a lot I didn\'t know about machine learning and data preprocessing. It was a humbling experience that showed us how little we really knew about machine learning and data science. But it was also an amazing learning opportunity: it deepened my understanding of both and left me with more questions to dwell on.',
+    stack: ['Python', 'LightGBM', 'scikit-learn', 'SciPy', 'pandas', 'Streamlit', 'Plotly'],
+    images: [
+      { src: '/img/work/naisc-drift.jpg', alt: 'Heatmap of the top 15 features\' importance per month from January to October 2025. Contract dominates until July, then internet type, tenure and number of referrals take over from August.', caption: 'Why drift matters: "Contract" drives the model until July, then tenure and referrals take over.' }
+    ],
+    links: [
+      { label: 'Repo', url: 'https://github.com/Joeongtengkiat/Hackathons/tree/main/Singtel%27s_National_AI_Challenge_2026' }
+    ]
   }
 ];
