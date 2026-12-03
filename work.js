@@ -16,65 +16,8 @@
 window.WORK = [
   /* ------------------------------ PROJECTS ------------------------------ */
   {
-    slug: 'ink-and-orbit',
-    kind: 'project', style: 'inked', crater: 'G-01',
-    title: 'Ink & Orbit',
-    meta: 'PERSONAL · WEB · 2026',
-    oneLiner: 'This portfolio — a spinning ASCII planet you explore by catching satellites.',
-    summary: [
-      "I wanted a portfolio that felt like mine instead of a template, so it's half tattoo flash sheet, half space: halftone nebulas, ASCII and binary linework, and a planet you can actually explore.",
-      'Every crater on the planet is something I\'ve built — green for projects, blue for hackathons, yellow for internships.'
-    ],
-    how: [
-      'The planet is redrawn about 14 times a second as plain text. Each character cell is a point on a sphere, shaded with an ordered-dither halftone ramp.',
-      'Craters are stored as latitude/longitude circles, so they turn with the surface. The ring is about 1,400 symbol particles, depth-sorted against the planet.',
-      'Satellites orbit on a tilted path that never crosses the planet, and the orbit pauses on hover so they\'re easy to catch.',
-      'Plain HTML, CSS and JavaScript — no framework, no build step — deployed on Vercel.'
-    ],
-    stack: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
-    links: [
-      { label: 'Repo', url: 'https://github.com/Joeongtengkiat/joeongtengkiat.com' },
-      { label: 'Live site', url: 'https://joeongtengkiat.com' }
-    ],
-    ascii: String.raw`
-        .   *        .-""""-.        +      .
-     +          .  /  O   o  \  .        *
-   ~ x * ~ # @ ~ :   .  O     : ~ $ & % ~ { } ~
-         *         \  o    .  /         .
-     .        +     '-.____.-'    *          +
-               [ JOE ONG TENG KIAT ]`
-  },
-  {
-    slug: 'sportsbash26',
-    kind: 'project', style: 'inked', crater: 'G-02',
-    title: 'SportsBash26',
-    meta: 'EVENT · WEB · 2026',
-    oneLiner: "Website and sign-ups for the NTU Sports Club Ball 2026 — 'A Never Ending Summer'.",
-    summary: [
-      "I'm on the organising team for the NTU Sports Club's annual ball. This year's theme is 'A Never Ending Summer': beaches, Bali, sea-and-sand blues and golden yellow.",
-      'The website is the one link everyone gets — the event details, a photo wall of the featured couples, and the sign-up forms.'
-    ],
-    how: [
-      "Designed around the ball's look book: pale seafoam grounds, a golden-yellow accent and playful handwritten type.",
-      'Three separate sign-up forms: freshies, seniors (including retired members and alumni), and friends & family.',
-      "Event night: 30 September 2026 at Yang, Clarke Quay. Dress code: 'club fit'."
-    ],
-    stack: ['Web design', 'Google Forms', 'Canva'],
-    links: [],
-    noLinks: 'The site was shared privately with club members.',
-    ascii: String.raw`
-           \   |   /
-         -- .-"""-. --        a  n e v e r
-        -- (   *   ) --         e n d i n g
-         -- '-...-' --        s u m m e r
-           /   |   \
-   ~~~^~~~~~~~^~~~~~~~~^~~~~~~~~^~~~~~~~^~~~~~
-     ~~^~~~~~~~^~~~~~~~~~^~~~~~~~^~~~~~~~^~~~
-   . . . . . .  sportsbash 26  . . . . . . . .`
-  },
-  {
     slug: 'estonian-pos-tagging',
-    kind: 'project', style: 'stencil', crater: 'G-03',
+    kind: 'project', style: 'stencil', crater: 'G-01',
     title: 'Estonian POS Tagging',
     meta: 'HG2051 · NLP',
     oneLiner: 'NLTK vs a fine-tuned transformer: which one tags Estonian parts of speech better?',
@@ -100,90 +43,6 @@ window.WORK = [
 
      NLTK  [##############--------]
      BERT  [####################--]   <- winner`
-  },
-  {
-    slug: 'hybrid-sort',
-    kind: 'project', style: 'stencil', crater: 'G-04',
-    title: 'Hybrid Sort',
-    meta: 'SC2001 · ALGORITHMS',
-    oneLiner: 'Merge sort meets insertion sort — finding the threshold where switching pays off.',
-    summary: [
-      'For SC2001 (Algorithm Design & Analysis), our group built a hybrid sort in Java: merge sort that hands small subarrays to insertion sort once they shrink below a threshold S.',
-      'Merge sort wins on big inputs, insertion sort wins on tiny ones. The project was about finding where that crossover sits — in theory, and in measured key comparisons.'
-    ],
-    how: [
-      'Counted key comparisons instead of only timing, so the results don\'t depend on the machine.',
-      'Fixed S and varied the input size n, then fixed n and varied S, to find the best threshold.',
-      'Compared the tuned hybrid against plain merge sort.'
-    ],
-    stack: ['Java', 'Algorithm analysis'],
-    links: [],
-    noLinks: 'Group coursework — the code is private, but I\'m happy to walk through it.',
-    ascii: String.raw`
-            [ 9  3  7  1 | 8  2  6  4 ]
-                /               \
-        [ 9  3  7  1 ]     [ 8  2  6  4 ]
-          size <= S ?        size <= S ?
-        insertion sort     insertion sort
-        [ 1  3  7  9 ]     [ 2  4  6  8 ]
-                \               /
-            [ 1  2  3  4  6  7  8  9 ]   merged`
-  },
-  {
-    slug: 'dijkstra',
-    kind: 'project', style: 'stencil', crater: 'G-05',
-    title: 'Dijkstra, Two Ways',
-    meta: 'SC2001 · GRAPHS',
-    oneLiner: 'Shortest paths with an array vs a heap — and when each one wins.',
-    summary: [
-      'Same algorithm, two implementations: an adjacency matrix with an array as the priority queue, versus adjacency lists with a min-heap.',
-      'The array version runs in O(V²) and the heap version in O((V + E) log V). The project measured when each one actually wins, depending on how dense the graph is.'
-    ],
-    how: [
-      'Generated random graphs while varying the number of vertices and the number of edges.',
-      'Ran both versions on the same graphs so the comparison is fair.',
-      'Dense graphs favour the matrix + array; sparse graphs favour lists + heap.'
-    ],
-    stack: ['Algorithms', 'Graphs', 'Complexity analysis'],
-    links: [],
-    noLinks: 'Group coursework — the code is private, but I\'m happy to walk through it.',
-    ascii: String.raw`
-        (A)-----4-----(B)
-         | \           |
-         2   7         1
-         |     \       |
-        (C)--3--------(D)-----5-----(E)
-
-     dist   A=0   C=2   B=4   D=5   E=10
-     heap   [ (2,C)  (4,B)  (7,D) ]  -> pop min`
-  },
-  {
-    slug: 'unbounded-knapsack',
-    kind: 'project', style: 'stencil', crater: 'G-06',
-    title: 'Unbounded Knapsack',
-    meta: 'SC2001 · DP',
-    oneLiner: 'Dynamic programming: packing the most value into a bag you can refill forever.',
-    summary: [
-      'Dynamic programming for the unbounded knapsack problem: every item can be packed as many times as you like, and the goal is the most profit for a given capacity.',
-      'The recurrence P(C) = max over items of P(C − wᵢ) + pᵢ builds the answer bottom-up, from capacity 0 to C.'
-    ],
-    how: [
-      'Started from the recursive definition, then turned it into a bottom-up table so each capacity is solved only once.',
-      'Worked example: items (4, 7), (6, 6) and (8, 9) with capacity 14. The best profit is 21 — three of the first item.',
-      'Runs in O(n·C) time and O(C) space for n items and capacity C.'
-    ],
-    stack: ['Dynamic programming', 'Algorithm analysis'],
-    links: [],
-    noLinks: 'Group coursework — the code is private, but I\'m happy to walk through it.',
-    ascii: String.raw`
-      capacity C = 14            items  (w, p)
-      +------------------+       A      (4, 7)
-      | [ A ][ A ][ A ]  |       B      (6, 6)
-      +------------------+       C      (8, 9)
-
-      P(c) = max over i { P(c - w_i) + p_i }
-      c :  0 1 2 3 4 5 6 7 8  9 10 11 12 13 14
-      P :  0 0 0 0 7 7 7 7 14 14 14 14 21 21 21`
   },
 
   /* ----------------------------- HACKATHONS ----------------------------- */
