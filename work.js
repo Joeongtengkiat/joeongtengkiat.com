@@ -129,36 +129,5 @@ window.WORK = [
         jpeg  >  blur  >  resize  >  repost  >  still caught
 
         AUC 0.921   ·   recall 78%   ·   false positives 6%`
-  },
-  {
-    slug: 'adapt',
-    kind: 'hackathon', style: 'solid', crater: 'B-04',
-    title: 'ADAPT',
-    meta: 'IGNITE AGENTIC AI · 2026',
-    event: 'IGNITE Agentic AI Hackathon 2026 (SimplifyNext)',
-    oneLiner: 'An AI that adapts with you, not for you.',
-    summary: [
-      'An agent for students juggling classes, a part-time job, club commitments and an internship search. When something changes — a moved deadline, a cancelled meeting — it works out which of your existing commitments that actually ripples into.',
-      'It weighs a few ways to respond, shows the numbers behind each one, and proposes the best move. It never acts silently: anything that touches your calendar or messages waits for your go-ahead.'
-    ],
-    how: [
-      'The loop: sense → reason → predict → decide → act → learn.',
-      'A tool-using agent on Amazon Bedrock, with tools like detect_conflicts, find_free_slots and score_option.',
-      'The model never makes up a probability: the server re-runs the scoring tools on the exact options it proposes.',
-      'FastAPI backend and a plain JavaScript front end, built inside an AWS sandbox with a hard budget cap.'
-    ],
-    stack: ['Python', 'FastAPI', 'Amazon Bedrock', 'boto3', 'JavaScript'],
-    links: [
-      { label: 'Repo', url: 'https://github.com/Joeongtengkiat/SimplifyNext2026' }
-    ],
-    ascii: String.raw`
-      sense --> reason --> predict --> decide --> act
-        ^                                          |
-        +----------------- learn <-----------------+
-
-      "deadline moved up to Tuesday"
-         -> checks what it collides with
-         -> scores the options, shows the numbers
-         -> proposes. you decide.`
   }
 ];
