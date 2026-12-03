@@ -6,7 +6,7 @@
 <title>Joe Ong Teng Kiat — Ink &amp; Orbit</title>
 <meta name="description" content="Joe Ong Teng Kiat — Year 2 Data Science & Artificial Intelligence at NTU. Projects, hackathons and experience, orbiting an ASCII planet.">
 <meta property="og:title" content="Joe Ong Teng Kiat — Ink & Orbit">
-<meta property="og:description" content="Year 2 Data Science & Artificial Intelligence at NTU. I build things, ink them in ASCII, and launch them into orbit.">
+<meta property="og:description" content="Year 2 Data Science & Artificial Intelligence at NTU, and AI Specialist Intern at Nook Theory. Projects, hackathons and experience.">
 <meta property="og:url" content="https://joeongtengkiat.com">
 <meta name="theme-color" content="#0D0618">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230D0618'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23F4D3E0'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4' fill='none' stroke='%23C474B4' stroke-width='2' transform='rotate(-18 16 16)'/%3E%3C/svg%3E">
@@ -144,6 +144,10 @@ pre{margin:0;font-family:var(--mono)}
 .crew h3{margin:0;font-size:12px;font-weight:400;letter-spacing:3px;color:var(--accent-hi)}
 .crew dl{margin:0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px 16px;font-size:14px;line-height:1.5}
 .crew dt{color:var(--muted)}.crew dd{margin:0}
+.ab-h{margin:14px 0 0;font-size:12px;font-weight:400;letter-spacing:3px;text-transform:uppercase;color:var(--accent-hi)}
+.ab-h:first-child{margin-top:0}
+.ab-photo{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.ab-photo.ab-tall{width:min(100%,360px)}
 .tags{display:flex;flex-wrap:wrap;gap:10px}
 .tags span{padding:8px 12px;border:1px solid var(--text);font-size:13px}
 .tags .todo{border-style:dashed;border-color:var(--muted);color:var(--muted)}
@@ -304,7 +308,6 @@ a.card.award-finalist{box-shadow:0 0 16px -8px var(--c)}
     <p class="boot">&gt; booting orbit.sys ......... ok</p>
     <h1 class="hello">HI, I'M <span>JOE.</span></h1>
     <p class="degree">Year 2 · Data Science &amp; Artificial Intelligence · NTU</p>
-    <p class="tagline">I build things, ink them in ASCII, and launch them into orbit.</p>
     <button class="btn launch" id="launch" type="button">Scroll to launch <span class="bounce" aria-hidden="true">↓</span></button>
     <p class="bin" aria-hidden="true">01001010 01001111 01000101</p>
   </section>
@@ -327,21 +330,19 @@ a.card.award-finalist{box-shadow:0 0 16px -8px var(--c)}
 
       <!-- ABOUT -->
       <section class="panel" data-panel="about" hidden>
-        <p class="prose">Half code, half ink. I'm a Data Science &amp; AI student at NTU who likes building stuff people actually use. By day I automate the boring parts of an Amazon business; by night I'm deep in algorithms, databases and probability homework. Off-screen you'll find me doing arts and crafts, at the gym, or on the court for volleyball, frisbee and whatever other sport is going.</p>
-        <div class="crew">
-          <h3>SHIP'S LOG ▸ CREW FILE</h3>
-          <dl>
-            <dt>NAME</dt><dd>Joe Ong Teng Kiat</dd>
-            <dt>BASE</dt><dd>NTU · Data Science &amp; AI</dd>
-            <dt>ETA</dt><dd>Graduating Apr 2029</dd>
-            <dt>CURRENT MISSION</dt><dd>AI Intern @ Nook Theory</dd>
-            <dt>SIDE QUEST</dt><dd>NTU Sports Club</dd>
-            <dt>OFF-DUTY</dt><dd>Arts &amp; crafts · gym · volleyball · frisbee</dd>
-          </dl>
-        </div>
-        <div class="tags">
-          <span>Python</span><span>SQL</span><span>Algorithms</span><span>Probability</span><span>Automation</span>
-        </div>
+        <h3 class="ab-h">Background</h3>
+        <p class="prose">Hi! I'm Joe, a Year 2 Data Science &amp; AI student at NTU. I'm currently an AI Specialist Intern at Nook Theory, where I integrate AI into their systems and automate processes so the business can make decisions faster and more accurately.</p>
+        <p class="prose">I've always found it fascinating that simple numbers and maths can make something "intelligent", and I want to build something like that, or at least be part of it. I also love digging into data to see how things correlate and how different factors shape real-life decisions.</p>
+
+        <h3 class="ab-h">How I work</h3>
+        <p class="prose">I always understand what my stakeholders need before I build anything, and I'm always looking for the next question to ask. I picked up this habit during NS in the Digital Intelligence Service (DIS). There I worked on Rapid Response Production efforts for wartime and the safety of key personnel, and wrote the Standard Operating Procedure for ArcGIS, a geospatial mapping tool. That work earned me Best Soldier of the Year 2024 in DIS.</p>
+        <img class="ab-photo" src="/img/about/dis.jpg" alt="Joe in uniform with fellow Digital Intelligence Service soldiers at an awards event" loading="lazy" width="1200" height="800">
+        <p class="prose">The same habit helped my team win 1st place at Hack &amp; Hire 2026, where I led backend development.</p>
+        <img class="ab-photo" src="/img/about/hack-and-hire-team.jpg" alt="Joe's team posing beside the Hack &amp; Hire banner after winning first place" loading="lazy" width="1096" height="618">
+
+        <h3 class="ab-h">Outside work</h3>
+        <p class="prose">I've been playing volleyball for 11 years, and I gym almost every day!</p>
+        <img class="ab-photo ab-tall" src="/img/about/gym.jpg" alt="Joe taking a mirror selfie at the gym" loading="lazy" width="500" height="625">
       </section>
 
       <!-- PROJECTS (cards built from work.js) -->
@@ -370,7 +371,7 @@ a.card.award-finalist{box-shadow:0 0 16px -8px var(--c)}
           <li>
             <span class="node" aria-hidden="true" style="left:-41px;top:2px;width:22px;height:22px;background:var(--yellow)"></span>
             <span class="when" style="color:var(--yellow)">● CRATER Y-01 · AUG 2026 → NOW</span>
-            <h3>AI Intern · Nook Theory</h3>
+            <h3>AI Specialist Intern · Nook Theory</h3>
             <p>Business automation for an Amazon seller — including a listing audit bot for competitor comparison, conversion checks and image fixes.</p>
           </li>
           <li>
