@@ -3,8 +3,9 @@
  * Each entry becomes a card in the sidebar and a page at /work/<slug>.
  *
  * Fields:
- *   kind      'project' (green crater) or 'hackathon' (blue crater)
+ *   kind      'project' (green crater), 'hackathon' (blue crater) or 'internship' (yellow, linked from Experience)
  *   style     card look: 'inked' (shipped), 'stencil' (coursework), 'solid' (hackathon)
+ *   builds    [{ title, text, points, images }]  -> one section per thing built (used for the internship page)
  *   images    [{ src, alt, caption }]   -> real screenshots (first one is the hero)
  *   ascii     fallback hero drawing when there are no images
  *   links     [{ label, url }]          -> buttons on the page (repo, live site, model...)
@@ -71,6 +72,62 @@ window.WORK = [
      BERT  [####################--]   <- winner`
   },
 
+
+
+  /* ---------------- INTERNSHIP (linked from the Experience panel) ---------------- */
+  {
+    slug: 'nook-theory',
+    kind: 'internship', style: 'solid', crater: 'Y-01',
+    title: 'Nook Theory',
+    meta: 'AI SPECIALIST INTERN · AUG 2026 → NOW',
+    oneLiner: 'What I built to bring AI into an Amazon business.',
+    summary: [
+      'Nook Theory sells home, travel and lifestyle products on Amazon. As the AI Specialist Intern, I integrate AI into how the business runs and automate the checks behind everyday decisions, so the team spends less time in spreadsheets and decides faster.',
+      'Everything follows one rule: the tools flag, people decide. Nothing changes on the Amazon account until the owner has reviewed it.'
+    ],
+    builds: [
+      {
+        title: 'Automated listing audit',
+        text: 'The ads team only wants to put money behind listings that already convert, but checking every listing against competitors by hand took too long to do often.',
+        points: [
+          'Pulls product and competitor data from Amazon\'s Selling Partner API (SP-API).',
+          'Weekly: an automated report on every listing, with conversion checks and suggested copy and image fixes.',
+          'Monthly and quarterly: deeper passes on ratings, reviews, competitor ratings and A+ content.',
+          'A Lark bot posts each report to the team chat, and anyone can rerun it with /S_rerun or /L_rerun.',
+          'Runs on the company\'s AWS Lightsail server, so it keeps working without me.'
+        ]
+      },
+      {
+        title: 'Amazon fee monitor',
+        text: 'Amazon fees are easy to miss: storage on stock that sits too long, a fee when inventory runs low, and warehousing costs. Each is small, but together they add up.',
+        points: [
+          'Reads Amazon\'s inventory and advertising exports.',
+          'Flags ageing stock before aged-inventory fees kick in, and suggests a stepped markdown.',
+          'Flags SKUs at risk of the low-inventory-level fee, and calculates warehousing (AWD) costs.',
+          'Rolls it up into a storage-fee dashboard.'
+        ]
+      },
+      {
+        title: 'FBA reimbursement checks',
+        text: 'When Amazon loses or damages stock, or receives less than was shipped, the seller is owed money, but only if someone spots it. That checking used to fall to the owner.',
+        points: [
+          'Compares units shipped against units received.',
+          'Flags stock reported lost or damaged in Amazon\'s warehouses.',
+          'Leaves the owner with a short list of likely claims instead of spreadsheets to compare.'
+        ]
+      }
+    ],
+    stack: ['Claude', 'Claude Code', 'Amazon SP-API', 'Lark', 'AWS Lightsail', 'Scale Insights'],
+    ascii: String.raw`
+     LISTING AUDIT · WEEK 48
+     ---------------------------------------
+     SKU-01  macrame cord     conv OK    ✓
+     SKU-02  packing cubes    conv LOW   ! fix images
+     SKU-03  tote bag         conv OK    ✓
+     SKU-04  travel journal   conv LOW   ! rewrite title
+     ---------------------------------------
+     > posted to #listings   /S_rerun  /L_rerun`
+  },
   /* ----------------------------- HACKATHONS ----------------------------- */
   {
     slug: 'systemearth',

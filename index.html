@@ -166,6 +166,11 @@ pre{margin:0;font-family:var(--mono)}
 .card.stencil .meta,.card.solid .meta{color:var(--muted)}
 .card.empty{border:2px dashed var(--line);color:var(--muted)}
 .cards{display:flex;flex-direction:column;gap:16px}
+.timeline .pts{margin:4px 0 0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.65;color:var(--soft)}
+.timeline .pts li{display:list-item;gap:0}
+.timeline .pts li::marker{color:var(--yellow)}
+.see-built{align-self:flex-start;margin-top:8px;padding:10px 14px;border:1px solid var(--yellow);color:var(--yellow);font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:background .15s,color .15s}
+.see-built:hover,.see-built:focus-visible{background:var(--yellow);color:#1A0726}
 a.card{text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
 a.card.stencil,a.card.solid{color:var(--text)}
 a.card:hover,a.card:focus-visible{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--c);color:inherit}
@@ -374,7 +379,13 @@ a.card.award-finalist{box-shadow:0 0 16px -8px var(--c)}
             <span class="node" aria-hidden="true" style="left:-41px;top:2px;width:22px;height:22px;background:var(--yellow)"></span>
             <span class="when" style="color:var(--yellow)">● CRATER Y-01 · AUG 2026 → NOW</span>
             <h3>AI Specialist Intern · Nook Theory</h3>
-            <p>Business automation for an Amazon seller — including a listing audit bot for competitor comparison, conversion checks and image fixes.</p>
+            <ul class="pts">
+              <li>Built an automated Amazon listing audit that benchmarks each listing against competitors, checks conversion and flags copy and image fixes, so ad spend only goes behind listings that convert.</li>
+              <li>Delivered it through a Lark bot on AWS Lightsail: weekly reports land in the team chat and can be rerun on demand.</li>
+              <li>Built fee monitoring that flags aged-inventory, low-inventory and warehousing costs, with a storage-fee dashboard.</li>
+              <li>Streamlined FBA reimbursement checks for lost and damaged stock, cutting the owner's manual review.</li>
+            </ul>
+            <a class="see-built" href="/work/nook-theory">See what I built <span aria-hidden="true">→</span></a>
           </li>
           <li>
             <span class="node" aria-hidden="true" style="left:-39px;top:4px;width:18px;height:18px;background:var(--orange)"></span>
@@ -750,7 +761,7 @@ a.card.award-finalist{box-shadow:0 0 16px -8px var(--c)}
       if (!host) return;
       var a = document.createElement('a');
       var MEDAL = { gold: '#FFD449', silver: '#DDE3EE', bronze: '#E8955A', finalist: '#B07CFF' };
-      var c = MEDAL[w.award] || (w.kind === 'hackathon' ? 'var(--blue)' : 'var(--green)');
+      var c = MEDAL[w.award] || ({ hackathon: 'var(--blue)', internship: 'var(--yellow)' }[w.kind] || 'var(--green)');
       a.className = 'card ' + w.style + (w.award ? ' award award-' + w.award : '');
       a.href = '/work/' + w.slug;
       a.style.setProperty('--c', c);
