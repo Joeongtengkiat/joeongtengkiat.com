@@ -34,7 +34,7 @@ window.WORK = [
       'Model: a LightGBM regressor with a time-aware split (train 2014–2022, test 2023) so the model never sees the future.',
       'Findings: day of year, wind speed and apparent temperature matter most, and PM2.5 ranks in the top 5, so air quality really does shape heat stress.'
     ],
-    learnt: 'I learnt about the importance of time in modelling, and about classification models. I also learnt how much good data and data gathering matter: each dataset we found only held a small piece of the picture, so we had to find several and combine them into one big dataset before we could train. And I saw why volume matters for anything seasonal. The seasons in 2023 alone were very different from one another, so the model needs year-on-year data to learn them accurately.',
+    learnt: 'I learnt about the importance of time in modelling, and about classification models. I also learnt how much good data and data gathering matter: each dataset we found did not have enough information on its own, so we had to find several and combine them into one big dataset before we could train. And I saw why volume matters for anything seasonal. The seasons in 2023 alone were very different from one another, so the model needs year-on-year data to learn them accurately.',
     stack: ['Python', 'pandas', 'NumPy', 'LightGBM', 'scikit-learn', 'Matplotlib', 'Google Colab'],
     images: [
       { src: '/img/work/sc3021-actual-vs-predicted.png', alt: 'Scatter plot of actual versus predicted UTCI for the 2023 test set. Points cluster tightly along the diagonal, R² = 0.9271.', caption: 'Predicted vs actual UTCI on the 2023 test year: R² = 0.927.' },
