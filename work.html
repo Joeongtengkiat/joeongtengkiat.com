@@ -124,15 +124,20 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 
   // stars
   var host = document.getElementById('stars'), chars = ['·', '·', '.', '+', '*'], cols = ['#F4D3E0', '#FFFFFF', '#E39AD3', '#4FD1C5', '#FFB15C'];
+  // most stars hold still; about 1 in 6 twinkles (keeps scrolling smooth)
   for (var i = 0; i < 110; i++) {
-    var s = document.createElement('span'), t = document.createElement('span');
+    var s = document.createElement('span');
     s.className = 'star';
     s.style.cssText = 'top:' + (Math.random() * 100).toFixed(2) + '%;left:' + (Math.random() * 100).toFixed(2) + '%;opacity:' +
       (0.35 + Math.random() * 0.6).toFixed(2) + ';font-size:' + Math.round(8 + Math.random() * 11) + 'px;color:' + cols[Math.floor(Math.random() * cols.length)];
-    t.className = 'tw';
-    t.style.animationDelay = (Math.random() * 6).toFixed(2) + 's';
-    t.textContent = chars[Math.floor(Math.random() * chars.length)];
-    s.appendChild(t); host.appendChild(s);
+    var ch = chars[Math.floor(Math.random() * chars.length)];
+    if (i % 6 === 0) {
+      var t = document.createElement('span');
+      t.className = 'tw';
+      t.style.animationDelay = (Math.random() * 6).toFixed(2) + 's';
+      t.textContent = ch; s.appendChild(t);
+    } else s.textContent = ch;
+    host.appendChild(s);
   }
 
   function esc(v) {
