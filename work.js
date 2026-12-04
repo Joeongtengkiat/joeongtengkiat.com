@@ -12,6 +12,7 @@
  *   noLinks   text shown when there are no links
  *   award     hackathons only: 'gold' | 'silver' | 'bronze' (sparkly outline) or 'finalist' (purple outline).
  *             Leave it out if there was no placing — the card stays plain blue.
+ *   learnt    projects: the 'What I learnt' paragraph
  *   result    the badge text, e.g. '1ST PLACE · 13 TEAMS' or 'FINALIST · TOP 10'
  */
 window.WORK = [
@@ -58,6 +59,7 @@ window.WORK = [
       'The transformer is XLM-RoBERTa fine-tuned for token classification with Hugging Face Transformers.',
       'The final model was then used to tag a partially annotated Estonian Bible corpus (TaggedPBC).'
     ],
+    learnt: 'I learnt what pre-trained models actually do, and the different ways to train a model when data is limited. That matters for languages like Estonian: with fewer speakers, they are studied less, so there is far less labelled data to learn from.',
     stack: ['Python', 'NLTK', 'PyTorch', 'Hugging Face Transformers', 'scikit-learn'],
     images: [
       { src: '/img/work/hg2051-accuracy.png', alt: 'Bar chart of POS tagging accuracy. On the 1968 Bible text, NLTK scores 42.0% and XLM-RoBERTa 88.4%. On the modern UD test set, XLM-RoBERTa scores 97.8%.', caption: 'On older Bible text neither model trained on, the transformer more than doubles NLTK\'s accuracy.' },

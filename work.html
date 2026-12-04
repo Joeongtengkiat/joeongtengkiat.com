@@ -250,6 +250,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
     h += '</div></section>';
   }
 
+  if (item.learnt) {
+    h += '<section class="section"><h2>WHAT I LEARNT</h2><p>' + esc(item.learnt) + '</p></section>';
+  }
+
   if (item.reflection) {
     h += '<section class="section"><h2>REFLECTION</h2><p>' + esc(item.reflection) + '</p></section>';
   }
