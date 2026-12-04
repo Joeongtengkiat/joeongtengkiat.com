@@ -431,8 +431,8 @@ a.card.award-finalist{box-shadow:0 0 16px -8px var(--c)}
             <label class="tx-field"><span>YOUR EMAIL</span><input type="email" name="email" autocomplete="email" placeholder="you@example.com" required maxlength="120"></label>
           </div>
           <label class="tx-field">
-            <span class="tx-lab">MESSAGE <em id="txCount" aria-live="polite">500</em></span>
-            <textarea name="message" rows="6" maxlength="500" placeholder="Tell me a little about what you have in mind..." required></textarea>
+            <span class="tx-lab">MESSAGE <em id="txCount" aria-live="polite">1000</em></span>
+            <textarea name="message" rows="6" maxlength="1000" placeholder="Tell me a little about what you have in mind..." required></textarea>
           </label>
           <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -841,7 +841,7 @@ a.card.award-finalist{box-shadow:0 0 16px -8px var(--c)}
       mailto.href = 'mailto:' + to() + body;
     }
     function say(text, cls) { status.textContent = text; status.className = 'tx-status' + (cls ? ' ' + cls : ''); }
-    msg.addEventListener('input', function () { count.textContent = 500 - msg.value.length; refreshMailto(); });
+    msg.addEventListener('input', function () { count.textContent = 1000 - msg.value.length; refreshMailto(); });
     form.addEventListener('input', function (e) { if (e.target.removeAttribute) e.target.removeAttribute('aria-invalid'); });
     Array.prototype.forEach.call(form.elements.to, function (r) { r.addEventListener('change', refreshMailto); });
 
@@ -871,7 +871,7 @@ a.card.award-finalist{box-shadow:0 0 16px -8px var(--c)}
         .then(function (res) {
           if (res.ok && String(res.d.success) === 'true') {
             say('> transmission received. I\'ll get back to you soon ✓', 'ok');
-            form.reset(); count.textContent = '500'; refreshMailto();
+            form.reset(); count.textContent = '1000'; refreshMailto();
           } else {
             say('> couldn\'t send that one. Try the email-app link instead.', 'err');
           }
