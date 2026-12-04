@@ -99,7 +99,7 @@ window.WORK = [
         ],
         flowNote: '/S_rerun reruns with the weekly data; /L_rerun asks for the monthly inputs first.',
         images: [
-          { src: '/img/work/nook-audit-report.jpg', alt: 'Mock-up of the weekly listing audit report with summary counts and a table of sample listings, their conversion rates against competitors, status and suggested fixes.', caption: 'The weekly report (mock-up, fake numbers).' },
+          { src: '/img/work/nook-audit-hub.jpg', alt: 'Mock-up of the Listing Audit Hub: a sidebar of listings ranked by severity, a summary saying 4 of 12 listings lost money in the last 30 days with sales and ACoS figures, and a list of what changed since the last run.', caption: 'The Listing Audit Hub (mock-up, fake products and numbers).' },
           { src: '/img/work/nook-audit-lark.jpg', alt: 'Mock-up of a Lark chat where the audit bot posts the weekly summary and a teammate reruns it with /S_rerun.', caption: 'The Lark bot posting the audit and rerunning it on request (mock-up).' }
         ],
         points: [
@@ -116,17 +116,14 @@ window.WORK = [
         flow: [
           { k: 'SOURCE', t: 'Amazon exports', d: 'Inventory and advertising reports' },
           { k: 'CHECKS', t: 'Fee rules', d: 'Ageing stock, low inventory, AWD warehousing costs', hl: true },
-          { k: 'OUTPUT', t: 'Flags + dashboard', d: 'Each issue flagged by type, with a suggested action' },
+          { k: 'OUTPUT', t: 'Flagged spreadsheet', d: 'Each issue flagged by type in Excel, with a suggested action' },
           { k: 'DECISION', t: 'Owner review', d: 'Nothing changes until it is approved' }
-        ],
-        images: [
-          { src: '/img/work/nook-fee-dashboard.jpg', alt: 'Mock-up of the fee monitor dashboard with counts of ageing and low-inventory flags, estimated storage and AWD costs, and a table of sample SKUs awaiting review.', caption: 'The fee monitor dashboard (mock-up, fake numbers).' }
         ],
         points: [
           'Reads Amazon\'s inventory and advertising exports.',
           'Flags ageing stock before aged-inventory fees kick in, and suggests a stepped markdown.',
           'Flags SKUs at risk of the low-inventory-level fee, and calculates warehousing (AWD) costs.',
-          'Rolls it up into a storage-fee dashboard.'
+          'Rolls it up into a storage-fee summary in Excel.'
         ]
       },
       {
@@ -135,11 +132,8 @@ window.WORK = [
         flow: [
           { k: 'SOURCE', t: 'FBA reports', d: 'Shipments, receipts and warehouse events, via Scale Insights' },
           { k: 'CHECKS', t: 'Compare', d: 'Units shipped vs received; stock lost or damaged in the warehouse', hl: true },
-          { k: 'OUTPUT', t: 'Likely claims', d: 'A short list instead of spreadsheets to compare' },
+          { k: 'OUTPUT', t: 'Likely claims', d: 'A short list in Excel instead of reports to compare by hand' },
           { k: 'DECISION', t: 'Owner files', d: 'The owner reviews and submits the claims' }
-        ],
-        images: [
-          { src: '/img/work/nook-reimbursements.jpg', alt: 'Mock-up of the reimbursement check with sample shipments, shipped versus received units, and rows marked as likely claims.', caption: 'The reimbursement check (mock-up, fake numbers).' }
         ],
         points: [
           'Compares units shipped against units received.',
