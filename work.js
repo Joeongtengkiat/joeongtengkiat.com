@@ -3,8 +3,9 @@
  * Each entry becomes a card in the sidebar and a page at /work/<slug>.
  *
  * Fields:
- *   kind      'project' (green crater), 'hackathon' (blue crater) or 'internship' (yellow, listed under Experience)
+ *   kind      'project' (green crater), 'hackathon' (blue crater) or 'internship' (yellow, linked from Experience)
  *   style     card look: 'inked' (shipped), 'stencil' (coursework), 'solid' (hackathon)
+ *   builds    [{ title, text, points, images }]  -> one section per thing built (used for the internship page)
  *   images    [{ src, alt, caption }]   -> real screenshots (first one is the hero)
  *   ascii     fallback hero drawing when there are no images
  *   links     [{ label, url }]          -> buttons on the page (repo, live site, model...)
@@ -72,25 +73,51 @@ window.WORK = [
   },
 
 
-  /* ------------------- INTERNSHIP (shown under Experience) ------------------- */
+
+  /* ---------------- INTERNSHIP (linked from the Experience panel) ---------------- */
   {
-    slug: 'nook-listing-audit',
-    kind: 'internship', style: 'solid', crater: 'Y-01.1',
-    title: 'Automated Listing Audit',
-    meta: 'NOOK THEORY · AUTOMATION',
-    oneLiner: 'A recurring audit of every Amazon listing, delivered straight to the team chat.',
+    slug: 'nook-theory',
+    kind: 'internship', style: 'solid', crater: 'Y-01',
+    title: 'Nook Theory',
+    meta: 'AI SPECIALIST INTERN · AUG 2026 → NOW',
+    oneLiner: 'What I built to bring AI into an Amazon business.',
     summary: [
-      'Nook Theory sells home, travel and lifestyle products on Amazon, and the ads team only wants to put money behind listings that already convert. Checking every listing by hand against competitors took too long to do often.',
-      'I built an audit that pulls product and competitor data from Amazon, checks how each listing converts, and flags what to fix in the copy and images. It runs on its own and posts the report to the team\'s Lark chat.'
+      'Nook Theory sells home, travel and lifestyle products on Amazon. As the AI Specialist Intern, I integrate AI into how the business runs and automate the checks behind everyday decisions, so the team spends less time in spreadsheets and decides faster.',
+      'Everything follows one rule: the tools flag, people decide. Nothing changes on the Amazon account until the owner has reviewed it.'
     ],
-    how: [
-      'Data: product and competitor details from Amazon\'s Selling Partner API (SP-API), using the company\'s existing developer access.',
-      'Weekly: an automated HTML report on every listing, with conversion checks and suggested copy and image fixes.',
-      'Monthly and quarterly: deeper passes on ratings and reviews, competitor ratings and A+ content.',
-      'Lark bot: the report lands in the team chat, and anyone can rerun it with /S_rerun (weekly data) or /L_rerun (asks for the monthly inputs first).',
-      'Hosting: runs on the company\'s AWS Lightsail server under company accounts, so it keeps working without me.'
+    builds: [
+      {
+        title: 'Automated listing audit',
+        text: 'The ads team only wants to put money behind listings that already convert, but checking every listing against competitors by hand took too long to do often.',
+        points: [
+          'Pulls product and competitor data from Amazon\'s Selling Partner API (SP-API).',
+          'Weekly: an automated report on every listing, with conversion checks and suggested copy and image fixes.',
+          'Monthly and quarterly: deeper passes on ratings, reviews, competitor ratings and A+ content.',
+          'A Lark bot posts each report to the team chat, and anyone can rerun it with /S_rerun or /L_rerun.',
+          'Runs on the company\'s AWS Lightsail server, so it keeps working without me.'
+        ]
+      },
+      {
+        title: 'Amazon fee monitor',
+        text: 'Amazon fees are easy to miss: storage on stock that sits too long, a fee when inventory runs low, and warehousing costs. Each is small, but together they add up.',
+        points: [
+          'Reads Amazon\'s inventory and advertising exports.',
+          'Flags ageing stock before aged-inventory fees kick in, and suggests a stepped markdown.',
+          'Flags SKUs at risk of the low-inventory-level fee, and calculates warehousing (AWD) costs.',
+          'Rolls it up into a storage-fee dashboard.'
+        ]
+      },
+      {
+        title: 'FBA reimbursement checks',
+        text: 'When Amazon loses or damages stock, or receives less than was shipped, the seller is owed money, but only if someone spots it. That checking used to fall to the owner.',
+        points: [
+          'Compares units shipped against units received.',
+          'Flags stock reported lost or damaged in Amazon\'s warehouses.',
+          'Leaves the owner with a short list of likely claims instead of spreadsheets to compare.'
+        ]
+      }
     ],
-    stack: ['Claude', 'Amazon SP-API', 'Lark', 'AWS Lightsail'],
+    stack: ['Claude', 'Claude Code', 'Amazon SP-API', 'Lark', 'AWS Lightsail', 'Scale Insights'],
     ascii: String.raw`
      LISTING AUDIT · WEEK 48
      ---------------------------------------
@@ -100,58 +127,6 @@ window.WORK = [
      SKU-04  travel journal   conv LOW   ! rewrite title
      ---------------------------------------
      > posted to #listings   /S_rerun  /L_rerun`
-  },
-  {
-    slug: 'nook-fee-monitor',
-    kind: 'internship', style: 'solid', crater: 'Y-01.2',
-    title: 'Amazon Fee Monitor',
-    meta: 'NOOK THEORY · COST CONTROL',
-    oneLiner: 'Flags the Amazon fees that quietly eat into margin, before they land.',
-    summary: [
-      'Amazon charges sellers in ways that are easy to miss: storage fees on stock that sits too long, a fee when inventory runs low, and warehousing costs. Each is small, but together they add up.',
-      'I built a set of checks that read Amazon\'s inventory and advertising exports, flag each fee risk by type, and suggest an action, with a storage-fee dashboard on top.'
-    ],
-    how: [
-      'Ageing stock: flags inventory approaching aged-inventory fees and suggests a stepped markdown.',
-      'Low inventory: flags SKUs at risk of the low-inventory-level fee and suggests a small price adjustment.',
-      'Warehousing: calculates Amazon Warehousing & Distribution (AWD) costs.',
-      'Dashboard: a storage-fee view built from Amazon\'s exports.',
-      'Flag, don\'t act: nothing changes on the account until the owner reviews and confirms it.'
-    ],
-    stack: ['Claude Code', 'Python', 'Amazon exports', 'AWS Lightsail'],
-    ascii: String.raw`
-     FEE WATCH
-     ---------------------------------------
-     [AGED]     SKU-07  121 days  -> markdown 10%
-     [LOW-INV]  SKU-12  2 wks     -> price +$
-     [AWD]      pallets x3        -> cost est.
-     ---------------------------------------
-     status: FLAGGED · waiting for owner OK`
-  },
-  {
-    slug: 'nook-reimbursements',
-    kind: 'internship', style: 'solid', crater: 'Y-01.3',
-    title: 'FBA Reimbursement Checks',
-    meta: 'NOOK THEORY · AUTOMATION',
-    oneLiner: 'Finds lost and damaged stock that Amazon owes the business for.',
-    summary: [
-      'When Amazon loses or damages stock in its warehouses, or receives less than was shipped, the seller is owed a reimbursement, but only if someone spots it and files a claim. That checking was manual and fell to the owner.',
-      'I streamlined the checks so discrepancies are surfaced automatically, leaving the owner with a short list to review instead of spreadsheets to compare.'
-    ],
-    how: [
-      'Compares units shipped to Amazon against units received.',
-      'Flags inventory reported as lost or damaged in Amazon\'s warehouses.',
-      'Pulls account data through Scale Insights.',
-      'Outputs a short list of likely claims for the owner to review.'
-    ],
-    stack: ['Claude', 'Scale Insights', 'Amazon FBA reports'],
-    ascii: String.raw`
-     SHIPPED   RECEIVED   DIFF
-     -------   --------   ----
-       500        500       0   ✓
-       240        232      -8   ! claim
-       120        120       0   ✓
-     lost/damaged in FC:   3    ! claim`
   },
   /* ----------------------------- HACKATHONS ----------------------------- */
   {
