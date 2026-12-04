@@ -50,7 +50,7 @@ window.WORK = [
     oneLiner: 'NLTK vs a fine-tuned transformer: which one tags Estonian parts of speech better?',
     summary: [
       'A course project comparing two ways to label the part of speech of every word in Estonian sentences: a classic NLTK tagger, and a fine-tuned transformer.',
-      'Both were trained on Universal Dependencies treebanks and scored on accuracy, precision, recall and F1. The transformer came out ahead.'
+      'Both were trained on Universal Dependencies treebanks and tested on a 1968 Estonian Bible translation, older text neither model had seen. The fine-tuned transformer reached 88.4% accuracy there, more than double NLTK\'s 42%, and 97.8% on the modern treebank test set.'
     ],
     how: [
       'Training data: the Estonian Dependency Treebank (EDT) and the Estonian Web Treebank (EWT) from Universal Dependencies.',
@@ -59,6 +59,11 @@ window.WORK = [
       'The final model was then used to tag a partially annotated Estonian Bible corpus (TaggedPBC).'
     ],
     stack: ['Python', 'NLTK', 'PyTorch', 'Hugging Face Transformers', 'scikit-learn'],
+    images: [
+      { src: '/img/work/hg2051-accuracy.png', alt: 'Bar chart of POS tagging accuracy. On the 1968 Bible text, NLTK scores 42.0% and XLM-RoBERTa 88.4%. On the modern UD test set, XLM-RoBERTa scores 97.8%.', caption: 'On older Bible text neither model trained on, the transformer more than doubles NLTK\'s accuracy.' },
+      { src: '/img/work/hg2051-token-alignment.png', narrow: true, alt: 'Table showing how the words Hello and Estonian are split into sub-word tokens, with each word\'s tag kept on its first token and the rest marked -100.', caption: 'Aligning word-level tags to XLM-RoBERTa\'s sub-word tokens: each tag sits on a word\'s first token, the rest (-100) are ignored in training.' },
+      { src: '/img/work/hg2051-training-loss.png', narrow: true, alt: 'Training loss curve falling steeply from about 0.56 to about 0.05 over 9,000 steps.', caption: 'Fine-tuning loss over about 9,000 steps.' }
+    ],
     links: [
       { label: 'Repo', url: 'https://github.com/Joeongtengkiat/Projects/tree/main/HG2051_NLTKandBERT' },
       { label: 'Model on Hugging Face', url: 'https://huggingface.co/PitchayaS/xlm-roberta-estonian-pos' }
