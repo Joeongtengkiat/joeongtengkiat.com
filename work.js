@@ -115,7 +115,7 @@ window.WORK = [
   /* ----------------------------- HACKATHONS ----------------------------- */
   {
     slug: 'systemearth',
-    kind: 'hackathon', style: 'solid', crater: 'B-01',
+    kind: 'hackathon', style: 'solid', crater: 'B-03',
     title: 'SystemEarth',
     meta: 'HACK & HIRE · 2026',
     event: 'SystemEarth Hack & Hire 2026',
@@ -168,7 +168,7 @@ window.WORK = [
   },
   {
     slug: 'naisc-singtel',
-    kind: 'hackathon', style: 'solid', crater: 'B-03',
+    kind: 'hackathon', style: 'solid', crater: 'B-01',
     title: 'Churn Under Drift',
     meta: 'NAISC × SINGTEL · 2026',
     event: 'National AI Student Challenge × Singtel 2026 · team Shaun-Coders',

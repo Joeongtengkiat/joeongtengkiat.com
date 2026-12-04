@@ -696,6 +696,7 @@ a.card.award-finalist{box-shadow:0 0 16px -8px var(--c)}
   };
 
   var state = { t: 0, orb: 0, hover: null, open: null, stage: 'intro' };
+  var restoringFocus = false;
   var satEls = ORDER.map(function (id, i) {
     var p = PANELS[id];
     var b = document.createElement('button');
@@ -707,7 +708,8 @@ a.card.award-finalist{box-shadow:0 0 16px -8px var(--c)}
       '<span class="sat-label">[0' + (i + 1) + '] ' + p.label + '</span>';
     b.addEventListener('mouseenter', function () { state.hover = id; });
     b.addEventListener('mouseleave', function () { state.hover = null; });
-    b.addEventListener('focus', function () { state.hover = id; });
+    // pause the orbit for keyboard focus, but not when focus is just being handed back after a panel closes
+    b.addEventListener('focus', function () { if (!restoringFocus) state.hover = id; });
     b.addEventListener('blur', function () { state.hover = null; });
     $('sats').appendChild(b);
     return b;
@@ -810,7 +812,12 @@ a.card.award-finalist{box-shadow:0 0 16px -8px var(--c)}
     drawer.classList.remove('open');
     backdrop.classList.remove('open');
     $('scene').inert = state.stage !== 'space';
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    state.hover = null;
+    if (lastFocus && lastFocus.focus) {
+      restoringFocus = true;
+      lastFocus.focus({ preventScroll: true });
+      restoringFocus = false;
+    }
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-open]');
