@@ -19,7 +19,7 @@ window.WORK = [
   /* ------------------------------ PROJECTS ------------------------------ */
   {
     slug: 'heat-stress-prediction',
-    kind: 'project', style: 'stencil', crater: 'G-01',
+    kind: 'project', style: 'stencil', crater: 'G-02',
     title: 'Predicting Urban Heat Stress',
     meta: 'SC3021 · REGRESSION',
     oneLiner: 'Climate and air-quality data in, a heat-stress forecast for 10 major cities out.',
@@ -46,7 +46,7 @@ window.WORK = [
   },
   {
     slug: 'estonian-pos-tagging',
-    kind: 'project', style: 'stencil', crater: 'G-02',
+    kind: 'project', style: 'stencil', crater: 'G-01',
     title: 'Estonian POS Tagging',
     meta: 'HG2051 · NLP',
     oneLiner: 'NLTK vs a fine-tuned transformer: which one tags Estonian parts of speech better?',
