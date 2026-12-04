@@ -100,7 +100,7 @@ window.WORK = [
         flowNote: '/S_rerun reruns with the weekly data; /L_rerun asks for the monthly inputs first.',
         images: [
           { src: '/img/work/nook-audit-hub.jpg', alt: 'Mock-up of the Listing Audit Hub: a sidebar of listings ranked by severity, a summary saying 4 of 12 listings lost money in the last 30 days with sales and ACoS figures, and a list of what changed since the last run.', caption: 'The Listing Audit Hub (mock-up, fake products and numbers).' },
-          { src: '/img/work/nook-audit-lark.jpg', alt: 'Mock-up of a Lark chat where the audit bot posts the weekly summary and a teammate reruns it with /S_rerun.', caption: 'The Lark bot posting the audit and rerunning it on request (mock-up).' }
+          { src: '/img/work/nook-audit-lark.jpg', alt: 'Mock-up of the Lark chatroom: a teammate mentions the Listing Audit bot with /S_rerun, and the bot replies that the rerun has started and attaches the audit hub as an HTML file.', caption: 'A teammate triggers a rerun from Lark and the bot posts the updated hub (mock-up).' }
         ],
         points: [
           'Pulls product and competitor data from Amazon\'s Selling Partner API (SP-API).',
