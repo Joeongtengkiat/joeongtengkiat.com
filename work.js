@@ -184,13 +184,13 @@ window.WORK = [
     oneLiner: 'Spotting AI-generated images — even after they\'ve been compressed, blurred and reposted.',
     summary: [
       'A tool that flags AI-generated images, and measures how well that holds up after the things that happen to images online: JPEG compression, blurring, resizing and social-media reposts.',
-      'On a sample of 100 real and 100 AI-generated images it scored an AUC of 0.921, catching 78% of AI images with a 6% false-positive rate. It\'s tuned to avoid false alarms, because wrongly flagging a real photo is the costlier mistake.'
+      'We benchmarked it on 8,717 images (4,998 real, 3,719 AI-generated). In a robustness sweep on a 200-image sample, it scored 93.5% accuracy on untouched images and never fell below 91.0% across 7 kinds of edits at 5 strengths each, 35 combinations in total. The hardest case was cropping away half the image.'
     ],
     how: [
       'CLIP ViT-L/14 is used as a frozen feature extractor, with a small trained head on top.',
       'Every image is re-encoded as JPEG before it\'s analysed, so the model can\'t cheat by learning "real = JPEG, AI = PNG".',
       'Training images are put through compression, blur, noise, downscaling and repost chains, and the model is scored on its worst-case version of each image.',
-      'Reports AUC rather than accuracy, since the best threshold shifts between image sets. Comes with a desktop app.'
+      'Reports AUC alongside accuracy, since the best threshold shifts between image sets. Comes with a desktop app for browsing results and running robustness sweeps.'
     ],
     reflection: 'Different image generators create images in different ways, so images from one generator can look very different from another\'s. That meant our model needed data from many different generators to become robust, but we only found this out near the end of the hackathon. Our choice of pretrained model could also have been better had we done more research.',
     stack: ['Python', 'PyTorch', 'CLIP ViT-L/14', 'Hugging Face', 'scikit-learn', 'PyQt6'],
