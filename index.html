@@ -166,6 +166,9 @@ pre{margin:0;font-family:var(--mono)}
 .card.stencil .meta,.card.solid .meta{color:var(--muted)}
 .card.empty{border:2px dashed var(--line);color:var(--muted)}
 .cards{display:flex;flex-direction:column;gap:16px}
+.cards-sub{margin-top:14px;gap:12px}
+.cards-sub .card{padding:16px}
+.cards-sub .card h3{font-size:15px}
 a.card{text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
 a.card.stencil,a.card.solid{color:var(--text)}
 a.card:hover,a.card:focus-visible{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--c);color:inherit}
@@ -374,7 +377,8 @@ a.card.award-finalist{box-shadow:0 0 16px -8px var(--c)}
             <span class="node" aria-hidden="true" style="left:-41px;top:2px;width:22px;height:22px;background:var(--yellow)"></span>
             <span class="when" style="color:var(--yellow)">● CRATER Y-01 · AUG 2026 → NOW</span>
             <h3>AI Specialist Intern · Nook Theory</h3>
-            <p>Business automation for an Amazon seller — including a listing audit bot for competitor comparison, conversion checks and image fixes.</p>
+            <p>Integrating AI into an Amazon seller's operations and automating the checks behind everyday business decisions. Things I've built:</p>
+            <div class="cards cards-sub" id="cards-internship"></div>
           </li>
           <li>
             <span class="node" aria-hidden="true" style="left:-39px;top:4px;width:18px;height:18px;background:var(--orange)"></span>
@@ -750,7 +754,7 @@ a.card.award-finalist{box-shadow:0 0 16px -8px var(--c)}
       if (!host) return;
       var a = document.createElement('a');
       var MEDAL = { gold: '#FFD449', silver: '#DDE3EE', bronze: '#E8955A', finalist: '#B07CFF' };
-      var c = MEDAL[w.award] || (w.kind === 'hackathon' ? 'var(--blue)' : 'var(--green)');
+      var c = MEDAL[w.award] || ({ hackathon: 'var(--blue)', internship: 'var(--yellow)' }[w.kind] || 'var(--green)');
       a.className = 'card ' + w.style + (w.award ? ' award award-' + w.award : '');
       a.href = '/work/' + w.slug;
       a.style.setProperty('--c', c);

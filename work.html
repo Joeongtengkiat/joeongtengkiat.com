@@ -155,20 +155,26 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
     return;
   }
 
+  var KINDS = {
+    project:    { color: 'var(--green)',  panel: 'projects', path: 'projects',              plural: 'projects' },
+    hackathon:  { color: 'var(--blue)',   panel: 'hack',     path: 'hackathons',            plural: 'hackathons' },
+    internship: { color: 'var(--yellow)', panel: 'exp',      path: 'experience/nook-theory', plural: 'experience' }
+  };
+  var K = KINDS[item.kind] || KINDS.project;
   var isHack = item.kind === 'hackathon';
-  var color = isHack ? 'var(--blue)' : 'var(--green)';
-  var panel = isHack ? 'hack' : 'projects';
+  var color = K.color;
+  var panel = K.panel;
   document.documentElement.style.setProperty('--c', color);
   document.title = item.title + ' — Joe Ong Teng Kiat';
   var desc = document.querySelector('meta[name="description"]');
   if (desc) desc.setAttribute('content', item.oneLiner);
   document.getElementById('back').setAttribute('href', '/#orbit/' + panel);
-  document.getElementById('back').textContent = '← Back to ' + (isHack ? 'hackathons' : 'projects');
+  document.getElementById('back').textContent = '← Back to ' + K.plural;
 
   var h = '';
   h += '<div class="band" aria-hidden="true">01001010 01001111 01000101 ✕ 01001111 01001110 01000111 ✕ 01001010 01001111 01000101 ✕ 01001111 01001110 01000111 ✕ 01001010 01001111 01000101</div>';
   h += '<section class="hero">';
-  h += '<span class="path">joe@orbit:~/' + (isHack ? 'hackathons' : 'projects') + '/' + esc(item.slug) + '$ <span>cat mission.log</span></span>';
+  h += '<span class="path">joe@orbit:~/' + K.path + '/' + esc(item.slug) + '$ <span>cat mission.log</span></span>';
   h += '<span class="crater">● CRATER ' + esc(item.crater) + ' · ' + esc(item.meta) + '</span>';
   h += '<h1>' + esc(item.title) + '</h1>';
   if (item.event) h += '<p class="event">' + esc(item.event) + '</p>';
@@ -236,7 +242,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
   var idx = same.indexOf(item);
   if (same.length > 1) {
     var prev = same[(idx - 1 + same.length) % same.length], next = same[(idx + 1) % same.length];
-    h += '<nav class="pager" aria-label="More ' + (isHack ? 'hackathons' : 'projects') + '">' +
+    h += '<nav class="pager" aria-label="More ' + K.plural + '">' +
       '<a href="/work/' + esc(prev.slug) + '"><small>← PREVIOUS MISSION</small><strong>' + esc(prev.title) + '</strong></a>' +
       '<a class="next" href="/work/' + esc(next.slug) + '"><small>NEXT MISSION →</small><strong>' + esc(next.title) + '</strong></a></nav>';
   }
