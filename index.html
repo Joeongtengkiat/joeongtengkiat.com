@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Joe Ong Teng Kiat — Ink &amp; Orbit</title>
-<meta name="description" content="Joe Ong Teng Kiat — Year 2 Data Science & Artificial Intelligence at NTU. Projects, hackathons and experience, orbiting an ASCII planet.">
-<meta property="og:title" content="Joe Ong Teng Kiat — Ink & Orbit">
+<title>Joe Ong Teng Kiat | Data Science &amp; AI</title>
+<meta name="description" content="Joe Ong Teng Kiat: Year 2 Data Science & AI student at NTU and AI Specialist Intern at Nook Theory, looking for data science / ML internships. Projects, hackathons and experience.">
+<meta property="og:title" content="Joe Ong Teng Kiat | Data Science & AI">
 <meta property="og:description" content="Year 2 Data Science & Artificial Intelligence at NTU, and AI Specialist Intern at Nook Theory. Projects, hackathons and experience.">
 <meta property="og:url" content="https://joeongtengkiat.com">
 <meta name="theme-color" content="#0D0618">
@@ -51,6 +51,9 @@ pre{margin:0;font-family:var(--mono)}
   transition:transform 1.9s cubic-bezier(.2,.7,.1,1) .55s,opacity 1.4s ease .6s,filter 1.6s ease .6s}
 .topbar,.foot{position:relative;width:100%;max-width:1280px;margin:0 auto;padding:24px 24px 8px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 .foot{padding:8px 24px 20px;gap:12px;font-size:11px;letter-spacing:2px;color:var(--muted)}
+.foot-skills{color:var(--soft);font-size:12px;letter-spacing:1px;line-height:1.7}
+.scene .foot{z-index:2;background:linear-gradient(to top,rgba(13,6,24,.92) 55%,rgba(13,6,24,0))}
+.foot-skills b{color:var(--teal);letter-spacing:2px;margin-right:8px}
 .logo{background:transparent;border:none;color:var(--text);cursor:pointer;padding:10px 0;font-family:var(--display);font-size:clamp(13px,1.4vw,18px);letter-spacing:1px;text-align:left}
 .logo:hover{color:var(--accent-hi)}
 .logo span{color:var(--accent)}
@@ -112,6 +115,9 @@ pre{margin:0;font-family:var(--mono)}
 .hello{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,96px);line-height:.95;letter-spacing:-2px}
 .hello span{color:var(--accent)}
 .degree{margin:0;font-size:clamp(12px,1.3vw,15px);letter-spacing:3px;text-transform:uppercase;color:var(--teal)}
+.seeking{margin:0;padding:8px 14px;border:1px solid var(--yellow);color:var(--yellow);font-size:clamp(12px,1.25vw,14px);font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.skillrow{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:760px}
+.skillrow li{padding:6px 11px;border:1px solid var(--line);background:rgba(23,10,38,.7);font-size:12px;letter-spacing:1px;color:var(--soft)}
 .tagline{margin:0;max-width:520px;font-size:16px;line-height:1.7;color:var(--soft)}
 .launch{margin-top:12px;min-height:48px;padding:12px 22px;display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:3px}
 .bounce{display:inline-block;animation:bob 1.6s ease-in-out infinite}
@@ -196,6 +202,10 @@ a.card.award-finalist{box-shadow:0 0 16px -8px var(--c)}
 .stamp .iss{font-size:11px;letter-spacing:2px;color:var(--accent-hi)}
 .stamp strong{font-family:var(--display);font-weight:400;font-size:13px}
 .stamp .yr{font-size:11px;color:var(--muted)}
+.stamps .stamp{max-width:200px}
+.cert-note{padding:16px 18px;border:1px dashed var(--orchid)}
+.cert-note h3{margin:0 0 6px;font-family:var(--display);font-weight:400;font-size:16px}
+.cert-note p{margin:0;font-size:14px;line-height:1.7;color:var(--soft)}
 .timeline{list-style:none;margin:0;padding:0 0 0 28px;border-left:2px dashed var(--text);display:flex;flex-direction:column;gap:32px}
 .timeline li{position:relative;display:flex;flex-direction:column;gap:6px}
 .timeline .node{position:absolute;border-radius:50%;border:3px solid var(--panel)}
@@ -305,7 +315,7 @@ a.card.award-finalist{box-shadow:0 0 16px -8px var(--c)}
     </main>
 
     <footer class="foot">
-      <span>01001010 01001111 01000101</span>
+      <span class="foot-skills"><b>SKILLS</b> Python · SQL · Java · PyTorch · TensorFlow · scikit-learn · LightGBM · Hugging Face · pandas · LLM agents · AWS</span>
       <span>© 2026 · joeongtengkiat.com</span>
     </footer>
   </div>
@@ -321,6 +331,10 @@ a.card.award-finalist{box-shadow:0 0 16px -8px var(--c)}
     <p class="boot">&gt; booting orbit.sys ......... ok</p>
     <h1 class="hello">HI, I'M <span>JOE.</span></h1>
     <p class="degree">Year 2 · Data Science &amp; Artificial Intelligence · NTU</p>
+    <p class="seeking">Looking for data science / ML internships</p>
+    <ul class="skillrow" aria-label="Key skills">
+      <li>Python</li><li>SQL</li><li>Java</li><li>PyTorch</li><li>TensorFlow</li><li>scikit-learn</li><li>LightGBM</li><li>Hugging Face</li><li>pandas</li><li>LLM agents</li><li>AWS</li>
+    </ul>
     <button class="btn launch" id="launch" type="button">Scroll to launch <span class="bounce" aria-hidden="true">↓</span></button>
     <p class="bin" aria-hidden="true">01001010 01001111 01000101</p>
   </section>
@@ -374,7 +388,11 @@ a.card.award-finalist{box-shadow:0 0 16px -8px var(--c)}
       <section class="panel" data-panel="certs" hidden>
         <p class="lede">Stamps on the passport.</p>
         <div class="stamps">
-          <div class="stamp"><span class="iss">IN TRANSIT</span><strong>Stamps landing soon</strong><span class="yr">· · ·</span></div>
+          <div class="stamp"><span class="iss">IN PROGRESS</span><strong>IBM AI Engineer</strong><span class="yr">EXP. DEC 2026</span></div>
+        </div>
+        <div class="cert-note">
+          <h3>IBM AI Engineer Professional Certificate</h3>
+          <p>In progress, expected Dec 2026. Machine learning, deep learning and neural networks with Python, Keras and TensorFlow.</p>
         </div>
       </section>
 
