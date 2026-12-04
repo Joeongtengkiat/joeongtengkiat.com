@@ -83,7 +83,7 @@ window.WORK = [
     meta: 'AI SPECIALIST INTERN · AUG 2026 → NOW',
     oneLiner: 'What I built to bring AI into an Amazon business.',
     summary: [
-      'Nook Theory sells home, travel and lifestyle products on Amazon. As the AI Specialist Intern, I integrate AI into how the business runs and automate the checks behind everyday decisions, so the team spends less time in spreadsheets and decides faster.',
+      'Nook Theory sells home, travel and lifestyle products on Amazon. As the AI Specialist Intern, I integrate AI into how the business runs and automate the checks behind everyday decisions, so the team spends less time in spreadsheets and decides faster. Together, these automations cut the team\'s time on routine checks from a few hours to 30 minutes.',
       'Everything follows one rule: the tools flag, people decide. Nothing changes on the Amazon account until the owner has reviewed it.'
     ],
     disclaimer: 'The screenshots on this page are mock-ups made with fake products and numbers to protect the privacy of the company.',
