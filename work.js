@@ -194,6 +194,10 @@ window.WORK = [
     ],
     reflection: 'Different image generators create images in different ways, so images from one generator can look very different from another\'s. That meant our model needed data from many different generators to become robust, but we only found this out near the end of the hackathon. Our choice of pretrained model could also have been better had we done more research.',
     stack: ['Python', 'PyTorch', 'CLIP ViT-L/14', 'Hugging Face', 'scikit-learn', 'PyQt6'],
+    images: [
+      { src: '/img/work/aigc-robustness.jpg', alt: 'The desktop app\'s Robustness tab: a sweep of 7 image transforms at 5 severities, showing 93.5% accuracy on untouched images, a worst case of 91.0% for a 50% centre crop, and a chart where every transform stays close to the clean baseline.', caption: 'Robustness sweep in the desktop app: 93.5% on untouched images, and no worse than 91.0% across 35 transform and severity combinations.' },
+      { src: '/img/work/aigc-images.jpg', alt: 'The desktop app\'s Images tab: a benchmark of 8,717 images listed with their scores, true labels and results, with a false positive marked in red and a preview of the selected photo.', caption: 'The Images view: every image in the 8,717-image benchmark with its score and result, false positives marked in red.' }
+    ],
     links: [
       { label: 'Repo', url: 'https://github.com/Joeongtengkiat/Hackathons/tree/main/Tik-Tok_TechJam2026' }
     ]
