@@ -86,10 +86,22 @@ window.WORK = [
       'Nook Theory sells home, travel and lifestyle products on Amazon. As the AI Specialist Intern, I integrate AI into how the business runs and automate the checks behind everyday decisions, so the team spends less time in spreadsheets and decides faster.',
       'Everything follows one rule: the tools flag, people decide. Nothing changes on the Amazon account until the owner has reviewed it.'
     ],
+    disclaimer: 'The screenshots on this page are mock-ups made with fake products and numbers to protect the privacy of the company.',
     builds: [
       {
         title: 'Automated listing audit',
         text: 'The ads team only wants to put money behind listings that already convert, but checking every listing against competitors by hand took too long to do often.',
+        flow: [
+          { k: 'SOURCE', t: 'Amazon SP-API', d: 'Product and competitor listing data' },
+          { k: 'RUNS ON', t: 'Audit script', d: 'Conversion checks, competitor comparison, copy and image flags. Hosted on AWS Lightsail.', hl: true },
+          { k: 'OUTPUT', t: 'Weekly HTML report', d: 'Plus deeper monthly and quarterly passes' },
+          { k: 'DELIVERY', t: 'Lark bot', d: 'Posts to the team chat; rerun on demand' }
+        ],
+        flowNote: '/S_rerun reruns with the weekly data; /L_rerun asks for the monthly inputs first.',
+        images: [
+          { src: '/img/work/nook-audit-report.jpg', alt: 'Mock-up of the weekly listing audit report with summary counts and a table of sample listings, their conversion rates against competitors, status and suggested fixes.', caption: 'The weekly report (mock-up, fake numbers).' },
+          { src: '/img/work/nook-audit-lark.jpg', alt: 'Mock-up of a Lark chat where the audit bot posts the weekly summary and a teammate reruns it with /S_rerun.', caption: 'The Lark bot posting the audit and rerunning it on request (mock-up).' }
+        ],
         points: [
           'Pulls product and competitor data from Amazon\'s Selling Partner API (SP-API).',
           'Weekly: an automated report on every listing, with conversion checks and suggested copy and image fixes.',
@@ -101,6 +113,15 @@ window.WORK = [
       {
         title: 'Amazon fee monitor',
         text: 'Amazon fees are easy to miss: storage on stock that sits too long, a fee when inventory runs low, and warehousing costs. Each is small, but together they add up.',
+        flow: [
+          { k: 'SOURCE', t: 'Amazon exports', d: 'Inventory and advertising reports' },
+          { k: 'CHECKS', t: 'Fee rules', d: 'Ageing stock, low inventory, AWD warehousing costs', hl: true },
+          { k: 'OUTPUT', t: 'Flags + dashboard', d: 'Each issue flagged by type, with a suggested action' },
+          { k: 'DECISION', t: 'Owner review', d: 'Nothing changes until it is approved' }
+        ],
+        images: [
+          { src: '/img/work/nook-fee-dashboard.jpg', alt: 'Mock-up of the fee monitor dashboard with counts of ageing and low-inventory flags, estimated storage and AWD costs, and a table of sample SKUs awaiting review.', caption: 'The fee monitor dashboard (mock-up, fake numbers).' }
+        ],
         points: [
           'Reads Amazon\'s inventory and advertising exports.',
           'Flags ageing stock before aged-inventory fees kick in, and suggests a stepped markdown.',
@@ -111,6 +132,15 @@ window.WORK = [
       {
         title: 'FBA reimbursement checks',
         text: 'When Amazon loses or damages stock, or receives less than was shipped, the seller is owed money, but only if someone spots it. That checking used to fall to the owner.',
+        flow: [
+          { k: 'SOURCE', t: 'FBA reports', d: 'Shipments, receipts and warehouse events, via Scale Insights' },
+          { k: 'CHECKS', t: 'Compare', d: 'Units shipped vs received; stock lost or damaged in the warehouse', hl: true },
+          { k: 'OUTPUT', t: 'Likely claims', d: 'A short list instead of spreadsheets to compare' },
+          { k: 'DECISION', t: 'Owner files', d: 'The owner reviews and submits the claims' }
+        ],
+        images: [
+          { src: '/img/work/nook-reimbursements.jpg', alt: 'Mock-up of the reimbursement check with sample shipments, shipped versus received units, and rows marked as likely claims.', caption: 'The reimbursement check (mock-up, fake numbers).' }
+        ],
         points: [
           'Compares units shipped against units received.',
           'Flags stock reported lost or damaged in Amazon\'s warehouses.',

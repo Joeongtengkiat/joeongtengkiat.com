@@ -75,6 +75,22 @@ figcaption::before{content:'▸ ';color:var(--c)}
 .section h2{margin:0;font-size:12px;font-weight:400;letter-spacing:3px;color:var(--c)}
 .build h3{margin:0 0 12px;font-family:var(--display);font-weight:400;font-size:clamp(18px,2.4vw,24px);color:var(--text)}
 .build figure{margin-top:20px}
+.flow{list-style:none;margin:0;padding:18px;display:flex;align-items:stretch;gap:0;border:2px dashed var(--c);background:rgba(13,6,24,.72);position:relative}
+.flow li{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px;padding:12px 12px 14px;border:1px solid var(--line);background:rgba(23,10,38,.9)}
+.flow li.arrow{flex:0 0 28px;padding:0;border:none;background:none;align-items:center;justify-content:center;color:var(--c);font-size:18px}
+.flow li.arrow::before{content:'→'}
+.flow .k{font-size:10px;letter-spacing:2px;color:var(--c)}
+.flow .t{font-size:14px;font-weight:700;color:var(--text);line-height:1.35}
+.flow .d{font-size:12px;line-height:1.55;color:var(--soft)}
+.flow li.hl{border-color:var(--c)}
+.flow-note{margin-top:10px;font-size:12px;letter-spacing:1px;line-height:1.6;color:var(--muted)}
+.flow-note::before{content:'▸ ';color:var(--c)}
+.disclaimer{margin:0;padding:12px 16px;border:1px dashed var(--c);font-size:13px;line-height:1.6;color:var(--soft);max-width:760px}
+@media (max-width:720px){
+  .flow{flex-direction:column;padding:14px}
+  .flow li.arrow{flex:0 0 26px}
+  .flow li.arrow::before{content:'↓'}
+}
 .section h2::before{content:'// '}
 .section p{margin:0;max-width:760px;font-size:15px;line-height:1.85;color:var(--soft)}
 .how{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;max-width:760px}
@@ -229,9 +245,20 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
     h += '</ol></section>';
   }
 
+  if (item.disclaimer) h += '<section class="section"><p class="disclaimer">' + esc(item.disclaimer) + '</p></section>';
+
   (item.builds || []).forEach(function (bd, n) {
     h += '<section class="section build"><h2>BUILD 0' + (n + 1) + '</h2><h3>' + esc(bd.title) + '</h3>';
     if (bd.text) h += '<p>' + esc(bd.text) + '</p>';
+    if (bd.flow && bd.flow.length) {
+      h += '<figure><ol class="flow" aria-label="How ' + esc(bd.title) + ' works, step by step">';
+      bd.flow.forEach(function (st, i) {
+        if (i) h += '<li class="arrow" aria-hidden="true"></li>';
+        h += '<li' + (st.hl ? ' class="hl"' : '') + '><span class="k">' + esc(st.k) + '</span><span class="t">' + esc(st.t) + '</span>' +
+          (st.d ? '<span class="d">' + esc(st.d) + '</span>' : '') + '</li>';
+      });
+      h += '</ol>' + (bd.flowNote ? '<figcaption>' + esc(bd.flowNote) + '</figcaption>' : '') + '</figure>';
+    }
     if (bd.points && bd.points.length) {
       h += '<ol class="how">';
       bd.points.forEach(function (p, i) { h += '<li data-n="0' + (i + 1) + '">' + esc(p) + '</li>'; });
