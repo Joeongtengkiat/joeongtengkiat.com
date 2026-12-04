@@ -52,10 +52,12 @@ pre{margin:0;font-family:var(--mono)}
 .logo{background:transparent;border:none;color:var(--text);cursor:pointer;padding:10px 0;font-family:var(--display);font-size:clamp(13px,1.4vw,18px);letter-spacing:1px;text-align:left}
 .logo:hover{color:var(--accent-hi)}
 .logo span{color:var(--accent)}
-.navlinks{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.navlinks{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .navlinks a{padding:12px 14px;font-size:13px;text-decoration:none;text-transform:uppercase;letter-spacing:2px}
 .btn{background:transparent;color:var(--text);cursor:pointer;border:1px dashed var(--text);padding:12px 16px;font-size:13px;text-transform:uppercase;letter-spacing:2px;transition:background .15s,color .15s}
 .btn:hover,.btn:focus-visible{background:var(--text);color:var(--bg)}
+.navlinks a.btn-resume{border:2px solid var(--text);font-weight:700;font-size:14px;padding:13px 20px;color:var(--text)}
+.navlinks a.btn-resume:hover,.navlinks a.btn-resume:focus-visible{background:var(--text);color:var(--bg)}
 .btn-contact{background:var(--teal);color:#0D0618;border:2px solid var(--teal);font-weight:700;font-size:14px;padding:13px 20px;box-shadow:4px 4px 0 var(--accent);transition:background .15s,color .15s,transform .15s,box-shadow .15s}
 .btn-contact:hover,.btn-contact:focus-visible{background:var(--teal);color:#0D0618;transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--accent)}
 .stage{position:relative;flex:1;width:100%;max-width:1280px;margin:0 auto;padding:8px 24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
@@ -278,6 +280,7 @@ a.card.award-finalist{box-shadow:0 0 16px -8px var(--c)}
     <header class="topbar">
       <button class="logo" id="logo" type="button" aria-label="Back to intro">JOE ONG TENG KIAT<span>*</span></button>
       <nav class="navlinks" aria-label="Links">
+        <a class="btn btn-resume" href="/resume.pdf">Resume</a>
         <button class="btn btn-contact" type="button" data-open="contact">Contact me here!</button>
       </nav>
     </header>
@@ -408,6 +411,9 @@ a.card.award-finalist{box-shadow:0 0 16px -8px var(--c)}
           </a>
           <a class="social" href="https://www.linkedin.com/in/joe-ong-teng-kiat-989b27404/" target="_blank" rel="noopener">
             <span class="s-k">LINKEDIN</span><span class="s-v">/joe-ong-teng-kiat</span><span class="s-go" aria-hidden="true">↗</span>
+          </a>
+          <a class="social" href="/resume.pdf">
+            <span class="s-k">RESUME</span><span class="s-v">View PDF</span><span class="s-go" aria-hidden="true">→</span>
           </a>
         </div>
 
