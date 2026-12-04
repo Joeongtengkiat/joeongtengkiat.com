@@ -62,14 +62,7 @@ window.WORK = [
     links: [
       { label: 'Repo', url: 'https://github.com/Joeongtengkiat/Projects/tree/main/HG2051_NLTKandBERT' },
       { label: 'Model on Hugging Face', url: 'https://huggingface.co/PitchayaS/xlm-roberta-estonian-pos' }
-    ],
-    ascii: String.raw`
-     "  Tere ,   kuidas   läheb  ? "
-          |          |        |
-        INTJ        ADV      VERB
-
-     NLTK  [##############--------]
-     BERT  [####################--]   <- winner`
+    ]
   },
 
 
@@ -117,16 +110,7 @@ window.WORK = [
         ]
       }
     ],
-    stack: ['Claude', 'Claude Code', 'Amazon SP-API', 'Lark', 'AWS Lightsail', 'Scale Insights'],
-    ascii: String.raw`
-     LISTING AUDIT · WEEK 48
-     ---------------------------------------
-     SKU-01  macrame cord     conv OK    ✓
-     SKU-02  packing cubes    conv LOW   ! fix images
-     SKU-03  tote bag         conv OK    ✓
-     SKU-04  travel journal   conv LOW   ! rewrite title
-     ---------------------------------------
-     > posted to #listings   /S_rerun  /L_rerun`
+    stack: ['Claude', 'Claude Code', 'Amazon SP-API', 'Lark', 'AWS Lightsail', 'Scale Insights']
   },
   /* ----------------------------- HACKATHONS ----------------------------- */
   {
@@ -180,15 +164,7 @@ window.WORK = [
     stack: ['Python', 'PyTorch', 'CLIP ViT-L/14', 'Hugging Face', 'scikit-learn', 'PyQt6'],
     links: [
       { label: 'Repo', url: 'https://github.com/Joeongtengkiat/Hackathons/tree/main/Tik-Tok_TechJam2026' }
-    ],
-    ascii: String.raw`
-     +-------------+     +--------------+     +-------+
-     |  .--.  /\   | --> |  CLIP  ViT   | --> |  MLP  | --> real / AI ?
-     | ( oo )/  \  |     |  (frozen)    |     | head  |
-     +-------------+     +--------------+     +-------+
-        jpeg  >  blur  >  resize  >  repost  >  still caught
-
-        AUC 0.921   ·   recall 78%   ·   false positives 6%`
+    ]
   },
   {
     slug: 'naisc-singtel',
