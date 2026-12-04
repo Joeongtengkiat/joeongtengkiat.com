@@ -1,5 +1,23 @@
 {
   "rewrites": [
-    { "source": "/work/:slug", "destination": "/work.html" }
+    {
+      "source": "/work/:slug",
+      "destination": "/work.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/resume.pdf",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"Joe-Ong-Teng-Kiat-Resume.pdf\""
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
   ]
 }
